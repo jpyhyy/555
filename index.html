@@ -29,39 +29,30 @@
             margin: 0 auto;
         }
 
-        /* ========== 左侧悬浮宣传语（新增） ========== */
-        .left-slogan {
-            position: fixed;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 90;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-        .slogan-item {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 10px 15px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(255,77,79,0.15);
-            font-size: 14px;
-            color: #ff4d4f;
-            font-weight: 600;
-            white-space: nowrap;
-            animation: float 3s ease-in-out infinite;
-        }
-        .slogan-item:nth-child(2) {
-            animation-delay: 0.5s;
-            color: #1890ff;
-        }
-        .slogan-item:nth-child(3) {
-            animation-delay: 1s;
-            color: #ff7875;
-        }
-        @keyframes float {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+        /* ====================== 移动端完美适配：居中 + 留出右侧悬浮栏 + 等比例缩小 ====================== */
+        @media (max-width: 768px) {
+            body {
+                padding-right: 90px !important; /* 留出右侧悬浮栏宽度 */
+                padding-left: 0 !important;
+                margin: 0 auto !important;
+                transform-origin: center top;
+                transform: scale(0.92); /* 整体轻微缩小 */
+            }
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            .banner, #banne {
+                height: auto !important;
+                aspect-ratio: 16/9;
+            }
+            .product-card {
+                flex: 1 1 220px !important;
+                max-width: 260px !important;
+            }
+            html {
+                font-size: 14px;
+            }
         }
 
         /* ========== 导航栏 ========== */
@@ -212,7 +203,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            font-weight: 800;
+            font-weight: 80;
         }
         .banner-content p {
             font-size: clamp(1rem, 2vw, 1.2rem);
@@ -481,7 +472,7 @@
             transform: translateX(5px);
         }
 
-        /* ========== 右侧悬浮栏（优化交互） ========== */
+        /* ========== 右侧悬浮栏 ========== */
         .right{
             position: fixed;
             right: 0;
@@ -506,38 +497,15 @@
             list-style: none;
             box-shadow: -2px 2px 10px rgba(0,0,0,0.1);
             cursor: pointer;
-            transition: all 0.3s ease;
         }
-        /* 右侧悬浮栏 hover 交互 */
-        .right li:hover {
-            transform: translateX(-8px);
-            background: #fff;
-            box-shadow: -4px 4px 15px rgba(255,77,79,0.2);
-        }
-        .right li:hover a.iconfont {
-            color: #fff;
-            transform: scale(1.15);
-        }
-        .right li:hover .info {
-            color: #fff;
-        }
-        /* 每个按钮单独配色 */
-        .right li:nth-child(1):hover { background: #ff4d4f; }
-        .right li:nth-child(2):hover { background: #1890ff; }
-        .right li:nth-child(3):hover { background: #722ed1; }
-        .right li:nth-child(4):hover { background: #13c2c2; }
-        .right li:nth-child(5):hover { background: #faad14; }
-
         .right li a.iconfont {
             font-size: 32px;
             color: #ff4d4f;
             margin-bottom: 4px;
-            transition: all 0.3s;
         }
         .right li .info {
             font-size: 12px;
             color: #333;
-            transition: all 0.3s;
         }
 
         /* ========== 产品详情浮现卡片 ========== */
@@ -776,29 +744,22 @@
 </head>
 <body>
 
-    <!-- 左侧悬浮宣传语（新增） -->
-    <div class="left-slogan">
-        <div class="slogan-item">陪你的酸酸甜甜</div>
-        <div class="slogan-item">懂你的可可爱爱</div>
-        <div class="slogan-item">一口娃哈哈，快乐满格啦</div>
-    </div>
-
     <!-- 右侧悬浮栏 -->
     <div class="right">
         <ul>
-            <li onclick="showTip('个人中心')">
+            <li>
                 <a class="iconfont icon-gerenzhongxin"></a>
                 <span class="info">个人中心</span>
             </li>
-            <li onclick="showTip('手机APP')">
+            <li>
                 <a class="iconfont icon-shoujiapp"></a>
                 <span class="info">手机APP</span>
             </li>
-            <li onclick="showTip('售后服务')">
+            <li>
                 <a class="iconfont icon-shouhoufuwu"></a>
                 <span class="info">售后服务</span>
             </li>
-            <li onclick="showTip('人工客服')">
+            <li>
                 <a class="iconfont icon-kefu"></a>
                 <span class="info">人工客服</span>
             </li>
@@ -849,8 +810,8 @@
             </ul>
         </div>
         <div class="search">
-            <input type="text" placeholder="请输入商品"/>
-            <button class="iconfont icon-sousuo"></button>
+            <input type="text" id="searchInput" placeholder="请输入商品"/>
+            <button class="iconfont icon-sousuo" onclick="searchToShop()"></button>
         </div>
     </nav>
 
@@ -1103,7 +1064,7 @@
 
             <div class="cart-box">
                 <h3 class="cart-title">
-                    购物车
+                    shopping cart
                     <span class="cart-total" id="cart-total">总计：¥0.00</span>
                 </h3>
                 <div class="cart-list" id="cart-list"></div>
@@ -1131,9 +1092,11 @@
     </footer>
 
     <script>
-        // 右侧悬浮栏提示（新增交互）
-        function showTip(name) {
-            alert(name + ' 功能即将上线，敬请期待～');
+        // 搜索跳转商品页
+        function searchToShop(){
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('shop-page').style.display = 'block';
+            document.getElementById('searchInput').value = '';
         }
 
         // 轮播图
